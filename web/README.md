@@ -85,6 +85,18 @@ npm run test        # vitest (fast, DB-free unit layer — see below)
 npm run build       # next build (does not require a database)
 ```
 
+### Dependency version ranges
+
+Use caret ranges for all entries in `dependencies` and `devDependencies`.
+Commit `package-lock.json` alongside manifest changes so `npm ci` installs
+the same resolved versions in local development and CI. Caret ranges allow
+compatible updates through `npm update`, including security patches.
+
+Apply the same convention to `next` and `eslint-config-next`. Update them
+together and keep both their declared minimums and locked versions aligned.
+When applying a Next.js security fix, raise their minimum to the patched
+release so the ranges exclude the affected older versions.
+
 ### Unit tests (fast, no database)
 
 `npm run test` runs the [Vitest](https://vitest.dev) unit layer over the **pure** data logic
