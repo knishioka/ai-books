@@ -383,12 +383,11 @@ jobs:
       - name: Sync dependencies
         run: uv sync --all-extras --dev
 
-      # Cache the fetched CAB archives so the government download (and SHA256 verify) only runs when
-      # manifest.json changes — fewer hits on the e-Tax server, less flakiness.
+      # Cache only the consolidated CAB. Recheck member hashes and rebuild the tree on every run.
       - name: Cache e-Tax spec archives
         uses: actions/cache@v4
         with:
-          path: .cache/etax
+          path: .cache/etax/e-taxall.CAB
           key: etax-spec-${{ hashFiles('docs/etax/manifest.json') }}
 
       - name: Fetch + verify official e-Tax .xsd

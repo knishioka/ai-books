@@ -3,43 +3,14 @@
   "acquired_at": "2026-06-05",
   "target_tax_year": "令和7年分 (2025, 申告期間 令和8年1月5日〜)",
   "source_index": {
-    "spec_list": "https://www.e-tax.nta.go.jp/shiyo/shiyo3.htm",
-    "update_history": "https://www.e-tax.nta.go.jp/shiyo/shiyo2.htm",
-    "schedule": "https://www.e-tax.nta.go.jp/shiyo/keikaku.htm",
+    "spec_list": "https://www.e-tax.nta.go.jp/shiyo/ksk2/ksk2_shiyo3.htm",
     "submission_format": "XML (交換ファイル拡張子 .xtx)"
   },
   "packages": [
     {
-      "name": "XML構造設計書及び帳票フィールド仕様書【所得税関係】",
-      "file": "e-tax09.CAB",
-      "url": "https://www.e-tax.nta.go.jp/shiyo/download/e-tax09.CAB",
-      "channel": "download (確定版)",
-      "published": "令和7年10月30日 (2025-10-30)",
-      "size_bytes": 8508996,
-      "sha256": "5f1014bfbeed9665bbeca1592d1492e71fa853d6523b6dcbb2aea131c21ca07b",
-      "contents": "58 files — XML構造設計書(所得-申告) と 帳票フィールド仕様書(所得-申告) の .xlsx (帳票バージョン Ver1x〜Ver23x)",
-      "redistribution": "国税庁 著作物のため raw を本リポに同梱しない (fetch script で都度取得)"
-    },
-    {
-      "name": "XMLスキーマ (.xsd)",
-      "file": "e-tax19.CAB",
-      "url": "https://www.e-tax.nta.go.jp/shiyo/download/e-tax19.CAB",
-      "channel": "download (確定版)",
-      "published": "令和8年5月18日 (2026-05-18)",
-      "size_bytes": 9843510,
-      "sha256": "573a5b8770a47e9971dd3db6f81c4f84868dbccbedfabca969f5bde2ced4359b",
-      "contents": "17011 files (MSZIP) — 全税目の .xsd。所得税は 19XMLスキーマ/shotoku/ 配下 (例 KOA210-011.xsd)。",
-      "redistribution": "国税庁 著作物のため raw を本リポに同梱しない (fetch script で都度取得)"
-    },
-    {
-      "name": "データ形式等に関する仕様書",
-      "file": "e-tax01.CAB",
-      "url": "https://www.e-tax.nta.go.jp/shiyo/download/e-tax01.CAB",
-      "channel": "download (確定版)",
-      "published": "令和7年10月30日 (2025-10-30)",
-      "size_bytes": 572588,
-      "sha256": "e1abd3729b5dbc0e2fbb03b81e709285f6fd8cbe671a7bc8ed97c37bb8ce37ff",
-      "contents": "6 files — データ形式等仕様書.docx 他 (XML/.xtx の符号化・データ型の総則)",
+      "name": "e-Tax 仕様書一括版",
+      "file": "e-taxall.CAB",
+      "url": "https://www.e-tax.nta.go.jp/shiyo/ksk2/download/e-taxall.CAB",
       "redistribution": "国税庁 著作物のため raw を本リポに同梱しない (fetch script で都度取得)"
     }
   ],
@@ -64,8 +35,7 @@
       "xsd_sha256": "7de9fd5faa8437ff5fcd0439564cc534d9388f0d04eb646e47b50f7c55892d78",
       "xsd_documentation_date": "2020年08月31日",
       "field_spec_workbook": "帳票フィールド仕様書(所得-申告)Ver8x.xlsx",
-      "namespace": "http://xml.e-tax.nta.go.jp/XSD/shotoku",
-      "note": "KOA220 の最新版は 8.0 (008 が .xsd 最終)。様式が安定しているため令和7年分も v8.0 が現行。"
+      "namespace": "http://xml.e-tax.nta.go.jp/XSD/shotoku"
     },
     {
       "form_id": "KOA240",
@@ -75,9 +45,19 @@
       "xsd_sha256": "af43691b489cac8bad109a4810bdbaf2dca291ed061249a5483e581972ab6c03",
       "xsd_documentation_date": "2020年08月31日",
       "field_spec_workbook": "帳票フィールド仕様書(所得-申告)Ver8x.xlsx",
-      "namespace": "http://xml.e-tax.nta.go.jp/XSD/shotoku",
-      "note": "KOA240 の最新版は 8.0 (008 が .xsd 最終)。"
+      "namespace": "http://xml.e-tax.nta.go.jp/XSD/shotoku"
     }
   ],
-  "version_to_year_note": "帳票バージョンは年度ではなく様式改定で増える。過年分申告のため旧版も同梱される。所得税確定版パッケージ(令和7年10月30日)内で各帳票の最高版が令和7年分の現行版: 一般用=KOA210 v11.0(001-011), 不動産=KOA220 v8.0(001-008), 農業=KOA240 v8.0(001-008)。現金主義用 KOA230 v10.0 も存在。"
+  "version_to_year_note": "令和7年分の選択を維持する。一括版に含まれる上位版の適用年分は未確認。",
+  "pin_source": "共通 XSD と帳票フィールド仕様書は旧パッケージと比較できないため、現行の e-taxall.CAB から記録する。2026-12-14 に取得した一括版の実測値。",
+  "general_sha256": {
+    "19XMLスキーマ/general/General.xsd": "68cb274a169d69a43a2e111eefc5adfb67f24188f09c4e833e964b0f90d0a249",
+    "19XMLスキーマ/general/zeimusho.xsd": "b84344b577cd9aa644b08aa4cfaf465b3070c9ba0cf74721ae5a22c19b0d0293",
+    "19XMLスキーマ/general/zeimoku.xsd": "0b37bdbf4021f62ae29a12e4fec2a14a7fe9afb8aaa6bf12169022104b58c5bb",
+    "19XMLスキーマ/general/ITreference.xsd": "09117f8c211ed60d1b86284da56593da55f1e0405c0bcd74d306ec2178e1c8d4"
+  },
+  "workbook_sha256": {
+    "帳票フィールド仕様書(所得-申告)Ver11x.xlsx": "993889844263b6b27eee5b4ecd5083b352be80186ad342a896053603443bb305",
+    "帳票フィールド仕様書(所得-申告)Ver8x.xlsx": "3d6f78141e323c4aba89bd45ca3abcee0ae0839dd57037e2a1dc15472942983d"
+  }
 }

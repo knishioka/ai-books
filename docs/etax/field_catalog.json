@@ -1,6 +1,6 @@
 {
   "spec": "e-Tax 所得税関係 — 帳票フィールド仕様書 (所得-申告)",
-  "source": "https://www.e-tax.nta.go.jp/shiyo/shiyo3.htm (e-tax09.CAB)",
+  "source": "https://www.e-tax.nta.go.jp/shiyo/ksk2/ksk2_shiyo3.htm (e-taxall.CAB)",
   "generated_by": "scripts/etax/build_field_catalog.py",
   "note": "項目コード = ＸＭＬタグ. int_digits は 書式マスク(Z/9)の桁数から導出. input_required は 帳票フィールド仕様書 の入力チェック(○)列。スキーマ上の minOccurs とは別物(多くの金額項目は minOccurs=0)。",
   "forms": [

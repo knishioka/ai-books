@@ -18,24 +18,28 @@
 | [`manifest.json`](./manifest.json)                 | 取得元 URL / 版 / 公開日 / SHA256 / 各帳票の版・名前空間               |
 | [`field_catalog.json`](./field_catalog.json)       | 機械可読フィールドカタログ (KOA210/220/240, 計 897 項目)               |
 | [`snapshot_mapping.json`](./snapshot_mapping.json) | `financial_statements_snapshot` → 実項目コードの**草案** (#78 入力)    |
-| `scripts/etax/fetch_etax_spec.py`                  | CAB を取得 → SHA256 検証 → 対象 .xlsx/.xsd を解凍 (標準ライブラリのみ) |
+| `scripts/etax/fetch_etax_spec.py`                  | 一括 CAB を展開 → 対象 .xlsx/.xsd の SHA256 を検証 (標準ライブラリのみ) |
 | `scripts/etax/build_field_catalog.py`              | 解凍済 .xlsx から `field_catalog.json` を再生成                        |
 
 ## 取得した仕様 (確定版)
 
-出所: **e-Tax 仕様書一覧** <https://www.e-tax.nta.go.jp/shiyo/shiyo3.htm> (登録不要・開発者向け公開)
+出所: **e-Tax 仕様書一覧** <https://www.e-tax.nta.go.jp/shiyo/ksk2/ksk2_shiyo3.htm> (登録不要・開発者向け公開)
 提出データ形式は XML(交換ファイル拡張子 **.xtx**)。受付開始 令和8年1月5日(= **令和7年分**申告)。
 
-| #   | 仕様書                                              | ファイル              | 公開日          | SHA256(先頭) |
-| --- | --------------------------------------------------- | --------------------- | --------------- | ------------ |
-| 9   | XML構造設計書及び帳票フィールド仕様書【所得税関係】 | `e-tax09.CAB` (8.1MB) | 令和7年10月30日 | `5f1014bf…`  |
-| 19  | XMLスキーマ (.xsd, 全税目)                          | `e-tax19.CAB` (9.3MB) | 令和8年5月18日  | `573a5b87…`  |
-| 1   | データ形式等に関する仕様書                          | `e-tax01.CAB` (559KB) | 令和7年10月30日 | `e1abd372…`  |
+[一括版 e-taxall.CAB](https://www.e-tax.nta.go.jp/shiyo/ksk2/download/e-taxall.CAB)
+は他税目の変更でも更新される。約 125 MB の CAB を一度展開し、以下のファイルごとに SHA256 を確認する。
 
-### 青色申告決算書の帳票・版 (令和7年分の現行版)
+- `青色申告決算書_forms[].xsd_sha256` は下表の3様式の既存値を維持する。
+- `general_sha256` は共通の General、zeimusho、zeimoku、ITreference の各 XSD を対象とする。
+- `workbook_sha256` は帳票フィールド仕様書(所得-申告)の Ver8x と Ver11x を対象とする。
 
-帳票バージョンは年度ではなく**様式改定**で増える(過年分申告のため旧版も同梱)。確定版パッケージ
-内で各帳票の最高版が現行版:
+共通 XSD と仕様書は旧パッケージとの比較ができないため、現行一括版の実測値を初期値とする。
+未設定 (`null`) の間は通常取得が失敗する。出力に表示される各 SHA256 を確認してから manifest に記録する。
+
+### 青色申告決算書の帳票・版 (令和7年分の固定版)
+
+一括版には過年分と上位版が混在する。KOA210-012 / KOA220-009 / KOA240-009 の
+適用年分は未確認のため、令和7年分は下表の版を維持する。
 
 | 帳票ID        | 様式                         | 版       | .xsd                                      | 様式文書日付 |
 | ------------- | ---------------------------- | -------- | ----------------------------------------- | ------------ |
@@ -135,13 +139,14 @@ member_organization = "○○商工会"            # 加入団体名 (20 文字�
 ## 再現手順
 
 ```bash
-# 1. 仕様 CAB を取得 → SHA256 検証 → 対象 .xlsx/.xsd を解凍 (cabextract/7z 不要)。
+# 1. 仕様 一括 CAB を展開 → 対象 .xlsx/.xsd の SHA256 を検証 (cabextract/7z 不要)。
 #    .xsd 検証ツリー (.cache/etax/schema/, shotoku+general+wrapper) も併せて用意される (#79)。
 uv run python scripts/etax/fetch_etax_spec.py --out .cache/etax
 
 # 2. 解凍済ワークブックからフィールドカタログを再生成 (committed JSON と一致するはず)
 uv run python scripts/etax/build_field_catalog.py \
-    --spec-dir .cache/etax/extracted --out docs/etax/field_catalog.json
+    --spec-dir .cache/etax/extracted --out .cache/etax/field_catalog.json
+diff -u docs/etax/field_catalog.json .cache/etax/field_catalog.json
 
 # 3. .xsd から各様式レイアウト (.xtx renderer 用) を再生成 (committed と一致するはず, #79/#103)
 uv run python scripts/etax/build_etax_layout.py \
@@ -156,7 +161,7 @@ uv run python scripts/etax/sync_web_layouts.py
 ```
 
 `.cache/` は生成物 (国税庁 著作物を含む) であり commit しないこと。SHA256 不一致時はスクリプトが
-失敗する(国税庁の再公開時は `manifest.json` の sha256/日付を更新する → 年度追従 #78 のフック)。
+失敗する。差分の内容と適用年分を確認してから更新する。
 
 ### 様式改訂の自動検知 (watcher, #161)
 
@@ -172,6 +177,8 @@ uv run python scripts/etax/fetch_etax_spec.py --check-sha --out "$TMP/etax" --re
 uv run python scripts/etax/fetch_etax_spec.py --check-sha --simulate-drift --out "$TMP/etax" --report "$TMP/report.json"
 ```
 
+- **新版の検知**は同じ `shotoku/` 内で様式ごとに版番号を数値比較し、最大の上位版を `revisions` に記録する。
+  固定版と依存ファイルがすべて一致すれば、新版の起票があっても `ok=true` となる。
 - **検知 → 自動起票**: SHA 不一致は様式ごとに、取得/解凍失敗 (URL 切れも改訂シグナル) は別メッセージで
   GitHub issue を起票する。通知手段を issue に限定するのは secrets 不要で `GITHUB_TOKEN` だけで完結し、
   resolve-waves に直接乗るため。
