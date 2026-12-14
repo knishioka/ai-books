@@ -2,7 +2,7 @@
 """Regenerate ``docs/etax/field_catalog.json`` from the official e-Tax 帳票フィールド仕様書.
 
 Spike #76 artifact. Reads the 帳票フィールド仕様書 (所得-申告) workbooks extracted from the
-国税庁 spec package ``e-tax09.CAB`` (see :mod:`fetch_etax_spec`) and emits a machine-readable
+国税庁 spec package ``e-taxall.CAB`` (see :mod:`fetch_etax_spec`) and emits a machine-readable
 field catalog for the 青色申告決算書 帳票 (一般用 / 不動産所得用 / 農業所得用) plus the
 製造原価の計算 sub-section that lives inside the 一般用 form.
 
@@ -13,7 +13,7 @@ zip of XML) is parsed directly.
 
 Usage::
 
-    python scripts/etax/build_field_catalog.py --spec-dir <extracted e-tax09 dir> \
+    python scripts/etax/build_field_catalog.py --spec-dir <extracted e-taxall dir> \
         --out docs/etax/field_catalog.json
 """
 
@@ -165,7 +165,7 @@ def build(spec_dir: Path) -> dict:
         forms.append(form)
     return {
         "spec": "e-Tax 所得税関係 — 帳票フィールド仕様書 (所得-申告)",
-        "source": "https://www.e-tax.nta.go.jp/shiyo/shiyo3.htm (e-tax09.CAB)",
+        "source": "https://www.e-tax.nta.go.jp/shiyo/ksk2/ksk2_shiyo3.htm (e-taxall.CAB)",
         "generated_by": "scripts/etax/build_field_catalog.py",
         "note": (
             "項目コード = ＸＭＬタグ. int_digits は 書式マスク(Z/9)の桁数から導出. "
@@ -178,7 +178,7 @@ def build(spec_dir: Path) -> dict:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--spec-dir", required=True, type=Path, help="extracted e-tax09 dir")
+    parser.add_argument("--spec-dir", required=True, type=Path, help="extracted e-taxall dir")
     parser.add_argument("--out", required=True, type=Path, help="output JSON path")
     args = parser.parse_args()
     catalog = build(args.spec_dir)
