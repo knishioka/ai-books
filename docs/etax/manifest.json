@@ -49,15 +49,15 @@
     }
   ],
   "version_to_year_note": "令和7年分の選択を維持する。一括版に含まれる上位版の適用年分は未確認。",
-  "pin_source": "共通 XSD と帳票フィールド仕様書は旧パッケージと比較できないため、現行の e-taxall.CAB から記録する。null は未取得で検証不可。",
+  "pin_source": "共通 XSD と帳票フィールド仕様書は旧パッケージと比較できないため、現行の e-taxall.CAB から記録する。2026-12-14 に取得した一括版の実測値。",
   "general_sha256": {
-    "19XMLスキーマ/general/General.xsd": null,
-    "19XMLスキーマ/general/zeimusho.xsd": null,
-    "19XMLスキーマ/general/zeimoku.xsd": null,
-    "19XMLスキーマ/general/ITreference.xsd": null
+    "19XMLスキーマ/general/General.xsd": "68cb274a169d69a43a2e111eefc5adfb67f24188f09c4e833e964b0f90d0a249",
+    "19XMLスキーマ/general/zeimusho.xsd": "b84344b577cd9aa644b08aa4cfaf465b3070c9ba0cf74721ae5a22c19b0d0293",
+    "19XMLスキーマ/general/zeimoku.xsd": "0b37bdbf4021f62ae29a12e4fec2a14a7fe9afb8aaa6bf12169022104b58c5bb",
+    "19XMLスキーマ/general/ITreference.xsd": "09117f8c211ed60d1b86284da56593da55f1e0405c0bcd74d306ec2178e1c8d4"
   },
   "workbook_sha256": {
-    "帳票フィールド仕様書(所得-申告)Ver11x.xlsx": null,
-    "帳票フィールド仕様書(所得-申告)Ver8x.xlsx": null
+    "帳票フィールド仕様書(所得-申告)Ver11x.xlsx": "993889844263b6b27eee5b4ecd5083b352be80186ad342a896053603443bb305",
+    "帳票フィールド仕様書(所得-申告)Ver8x.xlsx": "3d6f78141e323c4aba89bd45ca3abcee0ae0839dd57037e2a1dc15472942983d"
   }
 }
